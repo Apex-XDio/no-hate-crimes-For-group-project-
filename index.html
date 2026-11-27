@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>No Hate-crimes</title>
+<meta name="description" content="Hate crime awareness: what the 2025 data show, five bystander moves, an interactive what-would-you-do mission, and how to report.">
+<meta property="og:title" content="No Hate-crimes">
+<meta property="og:description" content="See it. Report it. Learn five safe ways to step in when you witness a hate crime.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#120724">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23120724'/%3E%3Ccircle cx='32' cy='36' r='18' fill='%23ff3ea5'/%3E%3Cpath d='M14 40h36M14 46h36' stroke='%23120724' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<style>
+@font-face{font-family:'Monoton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/monoton-400.woff2) format('woff2')}
+@font-face{font-family:'Rajdhani';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/rajdhani-500.woff2) format('woff2')}
+@font-face{font-family:'Rajdhani';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/rajdhani-600.woff2) format('woff2')}
+@font-face{font-family:'Rajdhani';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/rajdhani-700.woff2) format('woff2')}
+@font-face{font-family:'Share Tech Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/share-tech-mono-400.woff2) format('woff2')}
+@font-face{font-family:'Yellowtail';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/yellowtail-400.woff2) format('woff2')}
+
+/* Layout: one long night drive — sunset hero, then "mission" panels down a neon boulevard. Single dark look by design. */
+:root{
+  --night:#120724;
+  --dusk:#2a0b45;
+  --panel:#1c0b33;
+  --pink:#ff3ea5;
+  --cyan:#2de2e6;
+  --sun:#ffb347;
+  --text:#f6ecff;
+  --muted:#c2a9de;
+  --display:"Monoton","Rajdhani",system-ui,sans-serif;
+  --script:"Yellowtail","Brush Script MT",cursive;
+  --body:"Rajdhani","Segoe UI",system-ui,sans-serif;
+  --mono:"Share Tech Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--night);color:var(--text);font-family:var(--body);font-size:1.15rem;line-height:1.55;font-weight:500}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* HUD */
+.hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(18,7,36,.88);backdrop-filter:blur(6px);border-bottom:1px solid rgba(45,226,230,.25)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--night)}
+.hud .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;font-family:var(--mono);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.hud nav{display:flex;gap:16px;flex-wrap:wrap}
+.hud nav a{color:var(--muted);text-decoration:none}
+.hud nav a:hover{color:var(--cyan)}
+.stars{color:var(--sun);letter-spacing:.15em;white-space:nowrap}
+.stars span{opacity:.25}
+.stars span.on{opacity:1;text-shadow:0 0 8px var(--sun)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#120724 0%,#3b0d5c 35%,#ff3ea5 62%,#ffb347 calc(100% - 110px),var(--night) calc(100% - 110px));padding-block:72px 0;text-align:center}
+.sun{position:absolute;left:50%;bottom:120px;width:min(420px,80vw);aspect-ratio:1;max-width:100%;transform:translateX(-50%);border-radius:50%;
+  background:linear-gradient(#ffe066,#ff3ea5);
+  -webkit-mask:linear-gradient(#000 52%,transparent 52%),repeating-linear-gradient(180deg,#000 0 16px,transparent 16px 22px);
+  mask:linear-gradient(#000 52%,transparent 52%),repeating-linear-gradient(180deg,#000 0 16px,transparent 16px 22px);
+  -webkit-mask-composite:source-over;mask-composite:add;opacity:.9;filter:drop-shadow(0 0 40px #ff3ea5)}
+.hero-inner{position:relative;z-index:2;padding-bottom:40px}
+.kicker{font-family:var(--mono);color:var(--cyan);letter-spacing:.3em;text-transform:uppercase;font-size:.9rem}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(3rem,12vw,8rem);line-height:.95;color:#fff;
+  text-shadow:0 0 6px #fff,0 0 18px var(--pink),0 0 42px var(--pink);margin-top:14px}
+.hero .script{font-family:var(--script);font-size:clamp(2.2rem,7vw,4.4rem);color:var(--cyan);transform:rotate(-6deg);display:inline-block;margin-top:-6px;
+  text-shadow:0 0 10px var(--cyan),0 0 30px #0aa}
+.hero p.lede{max-width:40ch;margin:22px auto 0;font-size:1.25rem;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6);background:rgba(18,7,36,.72);padding:12px 18px;border-radius:6px}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{font-family:var(--body);font-weight:700;font-size:1.05rem;letter-spacing:.12em;text-transform:uppercase;padding:12px 22px;border-radius:4px;border:2px solid var(--cyan);background:rgba(18,7,36,.7);color:var(--cyan);text-decoration:none;cursor:pointer;box-shadow:0 0 14px rgba(45,226,230,.45)}
+.btn.hot{border-color:#fff;background:var(--pink);color:#fff;box-shadow:0 0 22px var(--pink)}
+.btn:hover{transform:translateY(-2px)}
+.palms{position:relative;z-index:1;display:block;width:100%;height:150px;margin-top:-40px}
+.grid-floor{height:110px;background:
+  linear-gradient(transparent 0,var(--night) 100%),
+  repeating-linear-gradient(90deg,rgba(45,226,230,.55) 0 2px,transparent 2px 60px),
+  repeating-linear-gradient(0deg,rgba(255,62,165,.55) 0 2px,transparent 2px 22px);
+  background-color:#1a0630;transform:perspective(300px) rotateX(55deg);transform-origin:top;margin-top:-2px}
+
+/* Sections */
+section.block{padding-block:72px}
+.eyebrow{font-family:var(--mono);color:var(--pink);letter-spacing:.25em;text-transform:uppercase;font-size:.85rem}
+.block h2{font-family:var(--body);font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin-top:8px;text-transform:uppercase;letter-spacing:.02em}
+.block h2 em{font-family:var(--script);font-style:normal;text-transform:none;color:var(--cyan);font-weight:400;letter-spacing:0;text-shadow:0 0 12px rgba(45,226,230,.6)}
+.sub{color:var(--muted);max-width:62ch;margin-top:12px}
+
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;margin-top:32px}
+.two>*{min-width:0}
+.define{border:1px solid rgba(255,62,165,.5);background:var(--panel);padding:26px;border-radius:6px;box-shadow:0 0 30px rgba(255,62,165,.18) inset}
+.define p+p{margin-top:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;padding:4px 10px;border:1px solid var(--cyan);border-radius:999px;color:var(--cyan)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.stat{padding:20px 18px;background:linear-gradient(160deg,#2a0b45,#170828);border-radius:6px;border:1px solid rgba(45,226,230,.25)}
+.stat b{display:block;font-family:var(--mono);font-size:clamp(2rem,4.5vw,2.8rem);color:var(--sun);font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(255,179,71,.55);font-weight:400}
+.stat span{color:var(--muted);font-size:1rem;line-height:1.3;display:block;margin-top:4px}
+
+/* Bars */
+.bars{display:grid;gap:14px;margin-top:28px}
+.bar{display:grid;grid-template-columns:190px 1fr 64px;gap:14px;align-items:center}
+.bar .lbl{font-weight:600}
+.bar .track{height:22px;background:#24103d;border-radius:3px;overflow:hidden}
+.bar .fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--sun));box-shadow:0 0 14px var(--pink)}
+.bar.alt .fill{background:linear-gradient(90deg,var(--cyan),#8a5cff);box-shadow:0 0 14px var(--cyan)}
+.bar .val{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums;color:var(--sun)}
+.note{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-top:14px;letter-spacing:.03em}
+
+/* Map-ish places */
+.places{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.place{padding:22px;border-radius:6px;background:var(--panel);border:1px solid rgba(255,255,255,.08)}
+.place .big{font-family:var(--mono);font-size:2.4rem;color:var(--cyan);text-shadow:0 0 12px rgba(45,226,230,.6)}
+.place h3{font-size:1.25rem;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.place p{color:var(--muted);margin-top:6px;font-size:1.02rem}
+
+/* 5 Ds */
+.moves{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:32px}
+.move{padding:20px 16px;border-radius:6px;background:linear-gradient(180deg,#2b0d48,#160726);border:1px solid rgba(255,62,165,.35);text-align:left}
+.move .key{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:6px;border:2px solid var(--sun);font-family:var(--mono);color:var(--sun);font-size:1.3rem;box-shadow:0 0 12px rgba(255,179,71,.45)}
+.move h3{margin-top:12px;font-size:1.3rem;text-transform:uppercase;letter-spacing:.08em;color:#fff}
+.move p{color:var(--muted);font-size:1rem;margin-top:6px;line-height:1.4}
+
+/* Mission game */
+.mission{margin-top:36px;background:#0d0419;border:2px solid var(--cyan);border-radius:8px;box-shadow:0 0 30px rgba(45,226,230,.3);overflow:hidden}
+.mission-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;background:rgba(45,226,230,.1);font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:.85rem;color:var(--cyan)}
+.mission-body{padding:24px 22px}
+.scene{font-size:1.2rem;color:#fff;max-width:62ch}
+.scene .where{display:block;font-family:var(--script);color:var(--pink);font-size:1.8rem;margin-bottom:6px}
+.choices{display:grid;gap:10px;margin-top:20px}
+.choice{text-align:left;font-family:var(--body);font-size:1.08rem;font-weight:600;color:var(--text);background:#1f0c38;border:1px solid rgba(255,255,255,.14);padding:12px 16px;border-radius:5px;cursor:pointer}
+.choice:hover:not(:disabled){border-color:var(--pink);box-shadow:0 0 12px rgba(255,62,165,.4)}
+.choice:disabled{cursor:default;opacity:.55}
+.choice.good{opacity:1;border-color:var(--cyan);background:rgba(45,226,230,.12)}
+.choice.bad{opacity:1;border-color:var(--pink);background:rgba(255,62,165,.12)}
+.feedback{margin-top:16px;padding:14px 16px;border-radius:5px;background:#1a0a2e;border-left:0;font-size:1.05rem}
+.feedback strong{font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.feedback.ok strong{color:var(--cyan)}
+.feedback.no strong{color:var(--pink)}
+.mission-foot{display:flex;justify-content:flex-end;padding:0 22px 22px}
+
+/* Myths */
+.myths{display:grid;gap:14px;margin-top:30px}
+.myth{display:grid;grid-template-columns:1fr 1.3fr auto;gap:18px;align-items:center;padding:18px 20px;border-radius:6px;background:var(--panel)}
+.myth>*{min-width:0}
+.myth q{font-weight:700;font-size:1.15rem;quotes:"\201C" "\201D"}
+.myth p{color:var(--muted);font-size:1.02rem}
+.verdict{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--sun);color:var(--sun);border-radius:3px;white-space:nowrap}
+
+/* Report */
+.report{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.line{padding:22px;border-radius:6px;background:linear-gradient(160deg,#3a0f4f,#1a0730);border:1px solid rgba(255,179,71,.35)}
+.line h3{text-transform:uppercase;letter-spacing:.08em;font-size:1.15rem}
+.line .num{font-family:var(--mono);font-size:1.6rem;color:var(--sun);margin-top:8px;user-select:all;word-break:break-word}
+.line p{color:var(--muted);font-size:1rem;margin-top:6px}
+
+/* Pledge */
+.pledge{text-align:center;padding-block:80px;background:radial-gradient(ellipse at 50% 120%,rgba(255,62,165,.45),transparent 60%)}
+.pledge h2{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,7vw,4.4rem);color:#fff;text-shadow:0 0 8px #fff,0 0 24px var(--cyan),0 0 48px var(--cyan);text-transform:none;letter-spacing:.02em}
+.pledge .sub{margin-inline:auto}
+.badge{display:inline-block;margin-top:24px;font-family:var(--script);font-size:2.6rem;color:var(--sun);transform:rotate(-4deg);text-shadow:0 0 16px var(--sun)}
+
+footer{padding-block:32px 48px;border-top:1px solid rgba(255,255,255,.08);color:var(--muted);font-size:.95rem}
+footer p+p{margin-top:8px}
+
+@media (max-width:900px){
+  .moves{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .two,.places,.report{grid-template-columns:1fr}
+  .myth{grid-template-columns:1fr}
+  .bar{grid-template-columns:1fr 56px}
+  .bar .lbl{grid-column:1/-1}
+  .hud nav{display:none}
+}
+@media (max-width:460px){.moves{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1{animation:flicker 4s infinite}
+  @keyframes flicker{0%,92%,100%{opacity:1}93%{opacity:.6}94%{opacity:1}96%{opacity:.75}}
+}
+</style>
+</head>
+<body>
+<header class="hud" aria-label="Site navigation">
+  <div class="wrap">
+    <div class="stars" aria-label="Community respect level: 5 of 5">RESPECT <span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on" id="star5">★</span></div>
+    <nav>
+      <a href="#intel">Intel</a>
+      <a href="#hotspots">Hotspots</a>
+      <a href="#moves">Moves</a>
+      <a href="#mission">Mission</a>
+      <a href="#report">Report</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="kicker">Mission briefing · 2025 data</div>
+    <h1>STOP THE HATE</h1>
+    <div class="script">See it. Report it.</div>
+    <p class="lede">Hate crime isn't a side quest. Thousands of real people are targeted every year for who they are. When you see it happen, you can do something about it.</p>
+    <div class="cta-row">
+      <a class="btn hot" href="#mission">Start the mission</a>
+      <a class="btn" href="#report">How to report</a>
+    </div>
+  </div>
+  <svg class="palms" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#120724">
+      <rect x="0" y="130" width="1200" height="20"/>
+      <path d="M140 150 C146 100 150 60 160 20 L166 22 C158 62 156 100 152 150Z"/>
+      <path d="M160 22 C120 10 90 20 70 40 C100 26 130 24 158 30Z M162 22 C200 6 235 14 255 34 C225 22 195 22 164 30Z M160 24 C140 40 125 62 118 85 C135 62 148 45 162 30Z M164 24 C188 40 200 60 205 82 C192 60 178 44 162 30Z M160 20 C150 4 130 -2 112 2 C135 6 150 12 160 26Z"/>
+      <path d="M1030 150 C1036 110 1042 70 1054 36 L1060 38 C1050 72 1046 110 1042 150Z"/>
+      <path d="M1054 38 C1015 26 985 36 965 56 C995 42 1025 40 1052 46Z M1058 38 C1095 24 1128 32 1148 52 C1118 40 1088 40 1058 46Z M1054 40 C1036 56 1022 78 1016 100 C1032 78 1044 62 1058 46Z M1058 40 C1080 56 1092 76 1096 98 C1084 76 1070 60 1056 46Z"/>
+      <path d="M260 150 L260 120 L300 120 L300 100 L340 100 L340 150Z M820 150 L820 112 L860 112 L860 92 L905 92 L905 150Z M880 92 L880 70 L890 70 L890 92Z"/>
+    </g>
+  </svg>
+  <div class="grid-floor" aria-hidden="true"></div>
+</section>
+
+<main>
+  <section class="block" id="intel">
+    <div class="wrap">
+      <div class="eyebrow">Intel · Know the target</div>
+      <h2>What counts as a <em>hate crime?</em></h2>
+      <div class="two">
+        <div class="define">
+          <p>A hate crime is a criminal offence driven, fully or partly, by the offender's bias against who the victim is.</p>
+          <p>It hurts one person and sends a threat to a whole community. That's why it matters when someone steps in.</p>
+          <div class="tags">
+            <span class="tag">Race &amp; ethnicity</span><span class="tag">Religion</span><span class="tag">Sexual orientation</span><span class="tag">Disability</span><span class="tag">Gender</span><span class="tag">Gender identity</span>
+          </div>
+        </div>
+        <div>
+          <p class="sub" style="margin-top:0">Hate crime can be an assault, a threat, harassment, or vandalism like graffiti on a mosque, synagogue or someone's front door. Words alone aren't always a crime, but they can be the first step, and they still deserve a response.</p>
+        </div>
+      </div>
+      <div class="stats" aria-label="Key figures for 2025">
+        <div class="stat"><b>10,881</b><span>hate crime incidents reported in 2025</span></div>
+        <div class="stat"><b>13,438</b><span>victims: people, businesses and institutions</span></div>
+        <div class="stat"><b>9,509</b><span>known offenders</span></div>
+        <div class="stat"><b>18%</b><span>of agencies sent any incident report, so the real number is likely higher</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="who">
+    <div class="wrap">
+      <div class="eyebrow">Who gets targeted</div>
+      <h2>Three motives drive <em>90%</em> of incidents</h2>
+      <p class="sub">Share of the 10,881 incidents by bias motivation. Anti-Black offenses were the largest single group within race, and anti-Jewish offenses made up 62% of religion-based offenses.</p>
+      <div class="bars" role="list">
+        <div class="bar" role="listitem"><span class="lbl">Race / ethnicity / ancestry</span><div class="track"><div class="fill" style="width:53.8%"></div></div><span class="val">53.8%</span></div>
+        <div class="bar" role="listitem"><span class="lbl">Religion</span><div class="track"><div class="fill" style="width:22.1%"></div></div><span class="val">22.1%</span></div>
+        <div class="bar" role="listitem"><span class="lbl">Sexual orientation</span><div class="track"><div class="fill" style="width:14%"></div></div><span class="val">14.0%</span></div>
+        <div class="bar alt" role="listitem"><span class="lbl">Disability, gender, gender identity &amp; multiple</span><div class="track"><div class="fill" style="width:10.1%"></div></div><span class="val">10.1%</span></div>
+      </div>
+      <p class="note">Bars are drawn to the same 0–100% scale. Every category appears in the data. No group is safe from hate, and no group is to blame for it.</p>
+    </div>
+  </section>
+
+  <section class="block" id="hotspots">
+    <div class="wrap">
+      <div class="eyebrow">Hotspots on the map</div>
+      <h2>It happens <em>close to home</em></h2>
+      <p class="sub">Almost half of all incidents (44.8%) happened at a residence or on a street. These are places you walk through every day, which means you're the most likely witness.</p>
+      <div class="places">
+        <div class="place"><div class="big">25.6%</div><h3>At home</h3><p>About 1 in 4 incidents took place at a residence, where people should feel safest.</p></div>
+        <div class="place"><div class="big">19.2%</div><h3>On the street</h3><p>Streets and sidewalks. Bystanders are usually nearby.</p></div>
+        <div class="place"><div class="big">1,114</div><h3>At school</h3><p>Incidents at schools and colleges, 10.2% of the total. Students can be first responders.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="moves">
+    <div class="wrap">
+      <div class="eyebrow">Your moveset</div>
+      <h2>Five moves any <em>bystander</em> can use</h2>
+      <p class="sub">You don't need to be a hero or fight anyone. Pick the move that keeps you and the target safe. Safety first, always.</p>
+      <div class="moves">
+        <div class="move"><span class="key">D1</span><h3>Distract</h3><p>Interrupt the moment. Ask the target for directions or the time, or "accidentally" step between them.</p></div>
+        <div class="move"><span class="key">D2</span><h3>Delegate</h3><p>Get help from a teacher, driver, security guard or staff member. Call emergency services if anyone is in danger.</p></div>
+        <div class="move"><span class="key">D3</span><h3>Document</h3><p>If someone is already helping, record from a safe distance. Note time and place. Give the footage to the target, not social media.</p></div>
+        <div class="move"><span class="key">D4</span><h3>Delay</h3><p>Check in afterwards: "Are you OK? Can I walk with you? Do you want help reporting this?"</p></div>
+        <div class="move"><span class="key">D5</span><h3>Direct</h3><p>If it's safe, speak up calmly: "That's not OK. Leave them alone." Keep it short and don't argue.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="mission">
+    <div class="wrap">
+      <div class="eyebrow">Interactive mission</div>
+      <h2>What would <em>you</em> do?</h2>
+      <p class="sub">Three scenes based on where incidents actually happen. Choose your move.</p>
+      <div class="mission" aria-live="polite">
+        <div class="mission-top"><span id="m-count">Scene 1 / 3</span><span id="m-score">Respect earned: 0</span></div>
+        <div class="mission-body">
+          <p class="scene" id="m-scene"></p>
+          <div class="choices" id="m-choices"></div>
+          <div class="feedback" id="m-feedback" hidden></div>
+        </div>
+        <div class="mission-foot"><button class="btn" id="m-next" hidden>Next scene</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="myths">
+    <div class="wrap">
+      <div class="eyebrow">Fake news check</div>
+      <h2>Myths vs. <em>the data</em></h2>
+      <div class="myths">
+        <div class="myth"><q>Hate crimes mostly happen on the street.</q><p>Residences (25.6%) see more incidents than streets and sidewalks (19.2%).</p><span class="verdict">Partly false</span></div>
+        <div class="myth"><q>Only a few groups are ever targeted.</q><p>Race, religion and sexual orientation lead, but all six bias categories appear in the data.</p><span class="verdict">Oversimplified</span></div>
+        <div class="myth"><q>If it's not reported, it didn't happen.</q><p>Only 18% of agencies submitted any incident report. Many incidents never reach the numbers at all.</p><span class="verdict">False</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="report">
+    <div class="wrap">
+      <div class="eyebrow">Call for backup</div>
+      <h2>How to <em>report it</em></h2>
+      <p class="sub">If someone is in danger right now, call emergency services first. Afterwards, a report helps police and communities see the real picture.</p>
+      <div class="report">
+        <div class="line"><h3>Emergency</h3><div class="num">911</div><p>United States. Use your local number elsewhere: 999 in Hong Kong and the UK, 112 in the EU.</p></div>
+        <div class="line"><h3>FBI tip line (US)</h3><div class="num">1-800-CALL-FBI</div><p>Or submit online at <a href="https://tips.fbi.gov" target="_blank" rel="noopener">tips.fbi.gov</a>. You can report as a witness.</p></div>
+        <div class="line"><h3>At school or work</h3><div class="num">Tell someone</div><p>A teacher, counsellor, campus security or HR. Save screenshots, photos and notes of what you saw.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pledge">
+    <div class="wrap">
+      <h2>Mission accepted?</h2>
+      <p class="sub">Promise yourself one thing: next time you see hate, you won't just walk past.</p>
+      <div class="cta-row"><button class="btn hot" id="pledge-btn" aria-pressed="false">I'll step up</button></div>
+      <div class="badge" id="badge" hidden>Respect +1. See you out there.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Figures come from the 2025 hate crime statistics used in our CCIT4109 AIDL mini-project (FBI Uniform Crime Reporting Program, Hate Crime Statistics). They count only incidents reported by participating police agencies, so they are likely an undercount. One year of data can't show whether hate crime is rising or falling.</p>
+    <p>Bystander moves adapted from the widely used "5Ds" of bystander intervention. A student awareness project with an original retro-neon look.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const scenes=[
+    {where:"On the bus",text:"A man starts shouting slurs at a woman wearing a hijab. She looks down and stays quiet. Nobody moves.",
+     choices:[
+      {t:"Yell back at him and get in his face.",ok:false,f:"That can escalate fast and put you and her at risk. Stay calm and choose a safer move."},
+      {t:"Sit next to her and start a normal conversation, ignoring him.",ok:true,f:"Distract. You've shifted the moment and shown her she isn't alone, without starting a fight."},
+      {t:"Look away. It's not your business.",ok:false,f:"Silence tells the attacker it's fine. Even a small move like telling the driver helps."},
+      {t:"Quietly tell the driver what's happening.",ok:true,f:"Delegate. The driver can stop the bus or call for help. Smart and safe."}]},
+    {where:"Your street",text:"You walk past a neighbour's house and see a hateful symbol freshly spray-painted on their door.",
+     choices:[
+      {t:"Take a photo, then let your neighbour know and offer to help report it.",ok:true,f:"Document and Delay. Evidence matters, and your neighbour gets support instead of finding it alone."},
+      {t:"Post the photo online with their address to get attention.",ok:false,f:"That can expose the victim to more harm. Share evidence with them and the police, not the internet."},
+      {t:"Assume someone else already called it in.",ok:false,f:"Most people think that, which is why many incidents never get reported. Be the one who does."}]},
+    {where:"School hallway",text:"A group is mocking a classmate for being gay and blocking them from getting to class.",
+     choices:[
+      {t:"Say clearly, \"Not cool. Let them through,\" and walk with the classmate.",ok:true,f:"Direct, done safely. Short, calm and focused on the target, not on winning an argument."},
+      {t:"Laugh along so you don't become the next target.",ok:false,f:"Joining in makes it worse. If speaking up feels unsafe, go get a teacher instead."},
+      {t:"Find a teacher or counsellor right away.",ok:true,f:"Delegate. Adults at school can stop it and follow up. Check in with your classmate later too."}]}
+  ];
+  let i=0,score=0;
+  const $=id=>document.getElementById(id);
+  const sceneEl=$("m-scene"),choicesEl=$("m-choices"),fb=$("m-feedback"),next=$("m-next");
+  function render(){
+    const s=scenes[i];
+    $("m-count").textContent=i<scenes.length?`Scene ${i+1} / ${scenes.length}`:"Mission complete";
+    sceneEl.innerHTML="";
+    const w=document.createElement("span");w.className="where";w.textContent=s.where;
+    sceneEl.append(w,document.createTextNode(s.text));
+    choicesEl.innerHTML="";fb.hidden=true;next.hidden=true;
+    s.choices.forEach((c,k)=>{
+      const b=document.createElement("button");b.className="choice";b.id=`choice-${i}-${k}`;b.textContent=c.t;
+      b.addEventListener("click",()=>pick(c,b));choicesEl.append(b);
+    });
+  }
+  function pick(c,b){
+    [...choicesEl.children].forEach(x=>x.disabled=true);
+    b.classList.add(c.ok?"good":"bad");
+    if(c.ok){score++;$("m-score").textContent=`Respect earned: ${score}`;}
+    fb.className="feedback "+(c.ok?"ok":"no");
+    fb.innerHTML="";
+    const st=document.createElement("strong");st.textContent=c.ok?"Good move. ":"Rethink it. ";
+    fb.append(st,document.createTextNode(c.f));fb.hidden=false;
+    next.textContent=i<scenes.length-1?"Next scene":"Finish mission";next.hidden=false;
+  }
+  next.addEventListener("click",()=>{
+    if(i>=scenes.length){i=0;score=0;$("m-score").textContent="Respect earned: 0";render();return;}
+    i++;
+    if(i<scenes.length){render();return;}
+    $("m-count").textContent="Mission complete";
+    sceneEl.innerHTML="";
+    const w=document.createElement("span");w.className="where";w.textContent=`${score} of ${scenes.length} good moves`;
+    sceneEl.append(w,document.createTextNode("Real life has no restart button, so remember: safety first, then Distract, Delegate, Document, Delay or Direct."));
+    choicesEl.innerHTML="";fb.hidden=true;
+    next.textContent="Play again";
+  });
+  render();
+
+  const pb=$("pledge-btn"),badge=$("badge");
+  function setPledge(on){pb.setAttribute("aria-pressed",on);pb.textContent=on?"Pledge taken ✓":"I'll step up";badge.hidden=!on;}
+  try{setPledge(localStorage.getItem("nw-pledge")==="1");}catch(e){}
+  pb.addEventListener("click",()=>{const on=pb.getAttribute("aria-pressed")!=="true";setPledge(on);try{localStorage.setItem("nw-pledge",on?"1":"0");}catch(e){}});
+})();
+</script>
+</body>
+</html>
